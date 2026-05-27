@@ -1,0 +1,194 @@
+.w-4 {
+  width: 1rem;
+}
+.h-4 {
+  height: 1rem;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+.h-6 {
+  height: 1.5rem;
+}
+
+.dropzone {
+  background: white;
+  border-radius: 5px;
+  border: 2px dashed rgb(0, 135, 247);
+  border-image: none;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Ensure php-flasher notifications appear above the navbar and all other elements
+   (AdminLTE and other components may use high z-index values). */
+.fl-wrapper {
+  z-index: 2147483647 !important; /* very large to beat any stacking context */
+}
+
+/* RTL support: force direction and right alignment for Arabic admin */
+html[lang="ar"], body[dir="rtl"] {
+  direction: rtl !important;
+}
+.content-wrapper, .wrapper, .main-sidebar, .navbar, .card {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Wrapper structure for RTL layout */
+body[dir="rtl"] .wrapper {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+body[dir="rtl"] .main-header {
+  width: calc(100% - 250px) !important;
+  order: 1 !important;
+}
+body[dir="rtl"] .main-sidebar {
+  order: 2 !important;
+}
+body[dir="rtl"] .content-wrapper {
+  order: 3 !important;
+  width: calc(100% - 250px) !important;
+  margin-top: 60px !important;
+}
+
+/* Swap float helpers if present to match RTL */
+.float-left { float: right !important; }
+.float-right { float: left !important; }
+
+/* Override common spacing/utilities for RTL so UI components keep correct spacing */
+body[dir="rtl"] .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
+body[dir="rtl"] .mr-auto { margin-right: 0 !important; margin-left: auto !important; }
+body[dir="rtl"] .pl-2 { padding-left: 0 !important; padding-right: .5rem !important; }
+body[dir="rtl"] .pr-3 { padding-right: 0 !important; padding-left: 1rem !important; }
+body[dir="rtl"] .mr-2 { margin-right: 0 !important; margin-left: .5rem !important; }
+body[dir="rtl"] .ml-2 { margin-left: 0 !important; margin-right: .5rem !important; }
+
+/* Dropdown alignment: in RTL a right-aligned dropdown should appear at left side of toggle */
+body[dir="rtl"] .dropdown-menu.dropdown-menu-right {
+  right: auto !important;
+  left: 0 !important;
+  text-align: right !important;
+}
+
+/* Fix dropdown menu alignment for navbar's dropdowns in RTL */
+body[dir="rtl"] .main-header .dropdown-menu.dropdown-menu-left {
+  right: -50px !important;
+  left: auto !important;
+  text-align: right !important;
+}
+
+/* Navbar tweaks: ensure avatar and controls are aligned correctly in RTL */
+body[dir="rtl"] .navbar-nav.ml-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+body[dir="rtl"] .nav-link.p-0.pl-3 {
+  padding-left: 0 !important;
+  padding-right: .75rem !important;
+}
+
+/* Sidebar: ensure it anchors to the right in RTL (AdminLTE might set left by default) */
+body[dir="rtl"] .main-sidebar {
+  right: 0 !important;
+  left: auto !important;
+}
+
+/* Footer alignment */
+body[dir="rtl"] .main-footer { text-align: right !important; }
+
+/* Sidebar / Nav icon spacing for RTL */
+body[dir="rtl"] .nav-sidebar .nav-link .nav-icon {
+  margin-left: 0 !important;
+  margin-right: .5rem !important;
+}
+body[dir="rtl"] .brand-link {
+  text-align: right !important;
+}
+body[dir="rtl"] .navbar-nav .nav-link .fa {
+  margin-left: 0 !important;
+  margin-right: .4rem !important;
+}
+
+/* Navbar RTL specific fixes: reverse item order and adjust spacing */
+body[dir="rtl"] .main-header.navbar {
+  direction: rtl !important;
+}
+body[dir="rtl"] .main-header .navbar-nav {
+  display: flex !important;
+  flex-direction: row-reverse !important; /* reverse order so items align properly in RTL */
+  align-items: center !important;
+}
+body[dir="rtl"] .main-header .navbar-nav .nav-item .nav-link {
+  text-align: right !important;
+  padding-left: .5rem !important;
+  padding-right: .4rem !important;
+}
+/* Ensure collapsed navbar toggler (pushmenu) sits on the left of navbar content in RTL */
+body[dir="rtl"] .main-header .navbar-nav > .nav-item:first-child {
+  order: 1; /* keep toggler visually first from the right */
+}
+/* Fix dropdown menu alignment for navbar's right-side dropdowns */
+body[dir="rtl"] .main-header .dropdown-menu.dropdown-menu-right {
+  right: auto !important;
+  left: 0 !important;
+}
+
+/* AdminLTE layout fixes for RTL: swap margins so content doesn't hide under sidebar */
+/* AdminLTE default width for sidebar is usually ~250px; adjust if your theme differs */
+body[dir="rtl"] .main-sidebar {
+  width: 250px !important;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  height: 100vh !important;
+  z-index: 900 !important;
+}
+body[dir="rtl"] .content-wrapper {
+  margin-left: 0 !important;
+  margin-right: 250px !important;
+  min-height: calc(100vh - 60px) !important;
+}
+body[dir="rtl"] .main-header {
+  margin-left: 0 !important;
+  margin-right: 250px !important;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  width: calc(100% - 250px) !important;
+  z-index: 1000 !important;
+}
+body[dir="rtl"] .wrapper {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+}
+body[dir="rtl"] .content, body[dir="rtl"] .content-wrapper .content {
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+}
+
+/* When sidebar is collapsed, reset margins */
+body[dir="rtl"] .sidebar-collapse .main-header,
+body[dir="rtl"] .sidebar-collapse .content-wrapper {
+  width: 100% !important;
+  margin-right: 0 !important;
+}
+body[dir="rtl"] .sidebar-collapse .main-sidebar {
+  transform: translateX(-100%) !important;
+}
+
+/* Ensure overlay/backdrop for sidebar appears on left side for RTL */
+body[dir="rtl"] .sidebar-open .main-sidebar {
+  right: 0 !important;
+  left: auto !important;
+}
+
+
+
+
+
